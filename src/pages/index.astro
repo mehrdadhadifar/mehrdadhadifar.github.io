@@ -1,25 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 ---
 
 <BaseLayout
   title="Mehrdad Hadifar — Engineering Leader"
   description="Engineering leader focused on building strong engineering teams and scalable mobile products. People leadership, technical direction, and product delivery."
 >
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="/" aria-label="Mehrdad Hadifar home">
-        MEHRDAD HADIFAR<span>.</span>
-      </a>
-
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#writing">Writing</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <SiteHeader />
 
   <main>
     <section class="hero container">
@@ -116,7 +105,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
-
     <section class="selected-work section" id="work">
       <div class="container">
         <div class="section-label">
@@ -167,58 +155,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <li>Real-time messaging and voice communication</li>
             <li>Engineering quality, reliability, and performance</li>
           </ul>
+
+          <a class="text-link case-link" href="/work/palphone/">
+            Read the case study <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
+
+  <SiteFooter />
 </BaseLayout>
 
 <style>
-  /* Header */
-
-  .site-header {
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .header-inner {
-    min-height: 88px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    column-gap: 32px;
-    row-gap: 12px;
-  }
-
-  .wordmark {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    white-space: nowrap;
-  }
-
-  .wordmark span {
-    color: var(--color-accent);
-  }
-
-  .main-nav {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-  }
-
-  .main-nav a,
-  .text-link {
-    color: var(--color-text-muted);
-    font-size: 14px;
-    transition: color var(--transition-base);
-  }
-
-  .main-nav a:hover,
-  .text-link:hover {
-    color: var(--color-accent);
-  }
-
   /* Hero */
 
   .hero {
@@ -273,27 +222,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     align-items: center;
     gap: 28px;
     margin-top: 40px;
-  }
-
-  .button-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
-    background: var(--color-accent);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 500;
-    transition: background var(--transition-base);
-  }
-
-  .button-primary:hover {
-    background: #304638;
-  }
-
-  .button-primary span,
-  .text-link span {
-    font-size: 16px;
   }
 
   .hero-footer {
@@ -483,27 +411,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     content: "—";
   }
 
+  .case-link {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 40px;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
   /* Small screens (keep in sync with global.css) */
 
   @media (max-width: 760px) {
-    .header-inner {
-      min-height: 76px;
-      padding-top: 18px;
-      padding-bottom: 18px;
-    }
-
-    .wordmark {
-      font-size: 12px;
-    }
-
-    .main-nav {
-      gap: 18px;
-    }
-
-    .main-nav a {
-      font-size: 12px;
-    }
-
     .hero {
       min-height: calc(100svh - 77px);
       padding-top: 48px;
@@ -555,14 +473,4 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       grid-template-columns: 1fr;
     }
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-
 </style>

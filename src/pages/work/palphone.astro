@@ -1,0 +1,739 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+
+const metrics = [
+  { value: "10M+", label: "Google Play downloads" },
+  { value: "4.3", star: true, label: "Google Play rating" },
+  { value: "Up to 7", label: "Engineers led" },
+  { value: "99%+", label: "Crash-free users for 3+ years" },
+];
+
+const responsibilities = [
+  "Setting technical direction and guiding architectural decisions.",
+  "Hiring, mentoring, and growing Android engineers.",
+  "Task allocation, capacity planning, and delivery.",
+  "Establishing engineering practices that keep the team aligned.",
+  "Working closely with product and business stakeholders as requirements evolve.",
+];
+
+const practices = [
+  {
+    title: "Listening first",
+    text: "I listen fully, including when I think someone is wrong. People raise problems earlier when they know they'll be heard out, and the team makes better decisions because of it.",
+  },
+  {
+    title: "Keeping energy up",
+    text: "Some weeks are heavy. On days when the team is drained, I change the rhythm with a short game or a friendly online competition to reset the mood.",
+  },
+  {
+    title: "Adapting to change",
+    text: "Requirements don't always stay stable during implementation. I break work into small pieces that can be reviewed and delivered step by step, so a late change affects one piece instead of the whole feature.",
+  },
+  {
+    title: "Shared ownership",
+    text: "I encourage every engineer, regardless of seniority, to understand the broader codebase, not just their own area. It reduces knowledge silos, makes handovers easier, and keeps the team resilient when someone is away or leaves.",
+  },
+  {
+    title: "Integrating every day",
+    text: "Work lives on short-lived branches that are merged daily. I review the merges and help resolve conflicts, so the team starts each morning from a shared, up-to-date codebase.",
+  },
+  {
+    title: "Deciding together",
+    text: "Before a larger feature starts, the team discusses the technical approach and agrees on a direction, and everyone can contribute. The goal isn't to collect opinions; it's shared understanding and commitment, so decisions don't get reopened halfway through implementation.",
+  },
+];
+---
+
+<BaseLayout
+  title="PalPhone Case Study — Mehrdad Hadifar"
+  description="How I lead Android engineering for PalPhone, an anonymous voice and text social platform with 10M+ Google Play downloads: engineering decisions, team growth, and leadership in practice."
+>
+  <SiteHeader />
+
+  <main>
+    <!-- Introduction -->
+    <section class="case-hero container">
+      <a class="back-link" href="/#work">
+        <span aria-hidden="true">←</span> Back to selected work
+      </a>
+
+      <p class="eyebrow">
+        CASE STUDY <span>·</span> ANDROID TEAM LEAD&nbsp;<span>·</span>&nbsp;PROSHOT
+      </p>
+
+      <h1>Building and evolving PalPhone.</h1>
+
+      <p class="case-intro">
+        PalPhone is an anonymous voice and text social platform where people
+        share their thoughts, connect with others, and build communities.
+      </p>
+
+      <p class="case-intro case-intro-secondary">
+        As Android Team Lead at Proshot, I lead the Android engineering
+        direction and contribute hands-on to the architecture, development,
+        and evolution of the product. My role combines technical leadership,
+        people development, and delivery in a product environment where
+        requirements often change.
+      </p>
+
+      <div class="metrics">
+        {
+          metrics.map((metric) => (
+            <div class="metric">
+              <strong>
+                {metric.value}
+                {metric.star && (
+                  <span class="metric-star" aria-hidden="true">
+                    ★
+                  </span>
+                )}
+              </strong>
+              <span class="metric-label">{metric.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- My role -->
+    <section class="case-section section">
+      <div class="container">
+        <div class="section-label">
+          <span>01</span>
+          <span>MY ROLE</span>
+        </div>
+
+        <div class="section-content">
+          <h2>Hands-on engineering, people, and delivery.</h2>
+
+          <p>I combine hands-on engineering with people and delivery leadership:</p>
+
+          <ul class="role-list">
+            {responsibilities.map((item) => <li>{item}</li>)}
+          </ul>
+
+          <p>
+            My goal is a team that delivers reliably and adapts when the
+            product changes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering decisions -->
+    <section class="case-section section section-alt">
+      <div class="container">
+        <div class="section-label">
+          <span>02</span>
+          <span>ENGINEERING DECISIONS</span>
+        </div>
+
+        <div class="section-content">
+          <h2>Three decisions that shaped the product.</h2>
+
+          <div class="decisions">
+            <article class="decision">
+              <span class="decision-number">01</span>
+              <h3>Evolving message schemas without breaking older clients</h3>
+              <p class="decision-tags">
+                Backward compatibility · Schema design · Android
+              </p>
+
+              <dl>
+                <dt>The challenge</dt>
+                <dd>
+                  We wanted users to share feed posts in chat. But older app
+                  versions silently drop message types they don't recognize,
+                  so a brand-new message type would simply disappear for
+                  anyone who hadn't updated.
+                </dd>
+
+                <dt>The decision</dt>
+                <dd>
+                  I led the decision to extend the existing Link message
+                  instead of introducing a new type. A shared post is sent as
+                  a regular link, with an optional post reference (the post
+                  ID) attached.
+                </dd>
+
+                <dt>How it works</dt>
+                <dd>
+                  Older clients ignore the extra field and show the message as
+                  a normal link. Newer clients recognize the post reference,
+                  fetch the post's current content by ID, and render a rich
+                  preview. Because the content is fetched rather than copied
+                  into the message, the preview stays current: if the author
+                  changes their name or deletes the post, the shared message
+                  reflects it.
+                </dd>
+
+                <dt>The outcome</dt>
+                <dd>
+                  Post sharing reached every user at once, with no forced
+                  update and no broken messages on older versions.
+                </dd>
+              </dl>
+            </article>
+
+            <article class="decision">
+              <span class="decision-number">02</span>
+              <h3>Supporting multiple feeds with one Room table</h3>
+              <p class="decision-tags">Data modeling · Room · Migrations</p>
+
+              <dl>
+                <dt>The challenge</dt>
+                <dd>
+                  The app had a single feed. Adding a Following feed meant the
+                  local database had to track which feed each post belongs
+                  to, and the same post can appear in both For You and
+                  Following.
+                </dd>
+
+                <dt>The decision</dt>
+                <dd>
+                  Instead of creating a parallel table, I chose to extend the
+                  existing feed table with a <code>feedType</code> column.
+                  Rows use a local auto-generated ID, so the same post can be
+                  stored once per feed. A composite unique index on
+                  <code>serverId</code> and <code>feedType</code> prevents
+                  duplicates within a feed.
+                </dd>
+
+                <dt>The implementation</dt>
+                <dd>
+                  A Room auto-migration added the new column and index, and
+                  existing rows became For You entries. Each feed has its own
+                  RemoteMediator for paging, on top of the same table.
+                </dd>
+
+                <dt>The outcome</dt>
+                <dd>
+                  Both feeds share one persistence model. Likes, saves, and
+                  deletes update rows by <code>serverId</code>, so a single
+                  write keeps both feeds consistent, with no syncing between
+                  tables.
+                </dd>
+              </dl>
+            </article>
+
+            <article class="decision">
+              <span class="decision-number">03</span>
+              <h3>Designing an extensible subscription system</h3>
+              <p class="decision-tags">Architecture · Incremental delivery</p>
+
+              <dl>
+                <dt>The challenge</dt>
+                <dd>
+                  Subscriptions launched with a single plan, but the product
+                  direction pointed to more plans later. That would affect the
+                  data model, the business logic, and the UI.
+                </dd>
+
+                <dt>The decision</dt>
+                <dd>
+                  I pushed back on building around a single-plan assumption.
+                  The data model and business logic were designed to support
+                  any number of plans from the start, and the UI was built
+                  from reusable components.
+                </dd>
+
+                <dt>The delivery approach</dt>
+                <dd>
+                  We split the work into small, incremental releases, so
+                  stakeholders could review progress and refine requirements
+                  along the way.
+                </dd>
+
+                <dt>The outcome</dt>
+                <dd>
+                  When multiple plans arrived, we extended the existing model
+                  and reused the UI components instead of redesigning the
+                  feature.
+                </dd>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership -->
+    <section class="case-section section">
+      <div class="container">
+        <div class="section-label">
+          <span>03</span>
+          <span>LEADERSHIP IN PRACTICE</span>
+        </div>
+
+        <div class="section-content">
+          <h2>Building the team behind the product.</h2>
+
+          <div class="feature-block">
+            <h3>Growing people</h3>
+            <p>
+              I hired four junior Android developers, and within about two
+              years each of them had grown into a mid-level or senior
+              engineer. I also taught programming to two talented people who
+              were new to it, and both now work as professional engineers.
+            </p>
+            <p>
+              Growth only lasts when it's recognized, so I push for
+              promotions and fair, competitive pay when they're earned.
+            </p>
+          </div>
+
+          <div class="practice-grid">
+            {
+              practices.map((practice) => (
+                <article>
+                  <h3>{practice.title}</h3>
+                  <p>{practice.text}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perspective -->
+    <section class="case-section section section-alt">
+      <div class="container">
+        <div class="section-label">
+          <span>04</span>
+          <span>MY PERSPECTIVE</span>
+        </div>
+
+        <div class="section-content">
+          <h2>People, technical direction, and product delivery.</h2>
+
+          <p>
+            Building a product at scale takes more than sound technical
+            decisions. It takes an environment where engineers understand the
+            direction, share ownership, and keep growing, and where change
+            doesn't cost the team its momentum.
+          </p>
+
+          <p>
+            For me, engineering leadership connects those three things, and
+            that's the approach I bring to building and evolving mobile
+            products.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="case-closing">
+      <div class="container">
+        <p class="eyebrow">WHAT'S NEXT?</p>
+
+        <h2>Let's build something meaningful.</h2>
+
+        <p>
+          I'm interested in opportunities where engineering leadership,
+          technical depth, and product thinking come together.
+        </p>
+
+        <div class="closing-links">
+          <a class="button-primary" href="mailto:mehrdadHadifar@gmail.com">
+            Get in touch <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="text-link" href="/">
+            <span aria-hidden="true">←</span> Back to homepage
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  /* Case study introduction */
+
+  .case-hero {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 80px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    transition: color var(--transition-base);
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .eyebrow {
+    margin: 0 0 28px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .eyebrow span {
+    padding-inline: 5px;
+    color: var(--color-text-muted);
+  }
+
+  .case-hero h1 {
+    max-width: 850px;
+    margin: 0;
+    font-size: clamp(44px, 6.5vw, 76px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+  }
+
+  .case-intro {
+    max-width: 680px;
+    margin: 32px 0 0;
+    color: var(--color-text-muted);
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .case-intro-secondary {
+    margin-top: 20px;
+    font-size: 17px;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 72px;
+  }
+
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .metric strong {
+    font-size: clamp(32px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+  }
+
+  .metric-star {
+    margin-left: 4px;
+    color: var(--color-accent);
+    font-size: 0.6em;
+    vertical-align: 0.35em;
+  }
+
+  .metric-label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* General sections */
+
+  .case-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .section-alt {
+    background: var(--color-surface);
+  }
+
+  .case-section .container {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .section-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .section-label span:first-child {
+    color: var(--color-accent);
+  }
+
+  .section-content {
+    max-width: 760px;
+  }
+
+  .section-content h2 {
+    max-width: 720px;
+    margin: 0 0 32px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+
+  .section-content > p {
+    max-width: 680px;
+    margin: 0 0 20px;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .section-content h3 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  code {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+  }
+
+  /* My role */
+
+  .role-list {
+    display: grid;
+    gap: 14px;
+    margin: 8px 0 32px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .role-list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .role-list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    content: "—";
+  }
+
+  /* Engineering decisions */
+
+  .decisions {
+    margin-top: 16px;
+  }
+
+  .decision {
+    padding: 40px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .decision:last-child {
+    padding-bottom: 0;
+  }
+
+  .decision-number {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .decision h3 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .decision-tags {
+    margin: 0 0 28px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .decision dl {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px 32px;
+    margin: 0;
+  }
+
+  .decision dt {
+    padding-top: 3px;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .decision dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  /* Leadership */
+
+  .feature-block {
+    margin-bottom: 48px;
+    padding: 32px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+  }
+
+  .feature-block p {
+    margin: 0 0 16px;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .feature-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 40px;
+  }
+
+  .practice-grid article {
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .practice-grid p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Closing */
+
+  .case-closing {
+    padding: 112px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .case-closing h2 {
+    max-width: 650px;
+    margin: 0;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .case-closing .container > p:not(.eyebrow) {
+    max-width: 560px;
+    margin: 24px 0 0;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .closing-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  /* Small screens (keep in sync with global.css) */
+
+  @media (max-width: 760px) {
+    .case-hero {
+      padding-top: 32px;
+      padding-bottom: 72px;
+    }
+
+    .back-link {
+      margin-bottom: 56px;
+    }
+
+    .case-hero h1 {
+      font-size: clamp(42px, 9vw, 58px);
+    }
+
+    .case-intro {
+      font-size: 17px;
+    }
+
+    .case-intro-secondary {
+      font-size: 16px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 20px;
+      margin-top: 56px;
+    }
+
+    .metric strong {
+      font-size: 30px;
+    }
+
+    .section {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .case-section .container {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .decision dl {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .decision dd + dt {
+      margin-top: 16px;
+    }
+
+    .feature-block {
+      padding: 24px 20px;
+    }
+
+    .practice-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .case-closing {
+      padding: 80px 0;
+    }
+  }
+</style>
