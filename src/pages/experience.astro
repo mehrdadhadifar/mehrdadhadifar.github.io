@@ -1,0 +1,566 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const featuredExperience = [
+  {
+    company: "PalPhone",
+    context: "Proshot",
+    role: "Android Team Lead",
+    dates: "Sep 2021 — Present",
+    location: "Tehran, Iran",
+    summary:
+      "Leading the Android engineering function for a social platform with 10M+ Google Play downloads, combining technical direction, people leadership, and product delivery.",
+    highlights: [
+      "Lead the Android engineering direction, guiding architectural decisions and the long-term evolution of the product.",
+      "Lead and develop Android teams of up to 7 engineers through hiring, mentoring, feedback, and career development.",
+      "Work with Product and Business stakeholders to translate product goals and evolving requirements into technical plans and incremental delivery.",
+      "Establish engineering practices around code quality, collaboration, shared ownership, and reliable releases.",
+    ],
+    caseStudy: "/work/palphone/",
+  },
+  {
+    company: "Pars Tasmim",
+    context: "Enterprise mobile project for MTN Group",
+    role: "Android Developer",
+    dates: "Mar 2021 — Jul 2022",
+    location: "Tehran, Iran · Part-time",
+    summary:
+      "Contributed to the development of an enterprise Android application for digital customer registration and field operations.",
+    highlights: [
+      "Implemented features for digital KYC, customer registration, data capture, and electronic signature collection.",
+      "Developed offline-first data storage and synchronization workflows for field operations in low-connectivity environments.",
+      "Worked on data validation, secure data handling, and multi-step form workflows.",
+    ],
+  },
+];
+
+const earlierExperience = [
+  {
+    company: "Freelance | Self-Employed",
+    role: "Freelance Web Developer",
+    dates: "Dec 2019 — Sep 2020",
+    description:
+      "Delivered WordPress websites for small businesses, covering client requirements, custom themes and plugins, hosting, DNS, and deployment.",
+  },
+  {
+    company: "Independent Contractor | Consultant",
+    role: "Building Management Systems Engineer",
+    dates: "Dec 2017 — Apr 2019",
+    description:
+      "Worked on building management and IoT systems, integrating sensors, actuators, IP gateways, and connected devices.",
+  },
+  {
+    company: "Iran Computer and Video Games Foundation",
+    role: "Administrative & HR Manager",
+    dates: "Nov 2014 — Sep 2017",
+    description:
+      "Led HR and administrative operations for an organization with more than 60 full-time and 20 part-time employees, including recruitment, onboarding, payroll, employee welfare, and facilities.",
+  },
+  {
+    company: "Bazi Resaneh",
+    role: "Co-Founder",
+    dates: "Apr 2012 — Apr 2013",
+    description:
+      "Co-founded an independent PC game studio and contributed to setting up its operations, team roles, and product development activities.",
+  },
+  {
+    company: "Matin Industrial",
+    role: "IT Support & Network Technician",
+    dates: "Nov 2008 — Jan 2012",
+    description:
+      "Supported IT infrastructure, computer hardware, local networks, internet connectivity, and day-to-day technical operations.",
+  },
+];
+---
+
+<BaseLayout
+  title="Experience — Mehrdad Hadifar"
+  description="Professional experience across Android engineering, engineering leadership, product delivery, HR, and technology."
+>
+  <SiteHeader />
+
+  <main>
+    <section class="experience-hero container">
+      <a class="back-link" href="/">
+        <span aria-hidden="true">←</span> Back to homepage
+      </a>
+
+      <p class="eyebrow">EXPERIENCE & BACKGROUND</p>
+
+      <h1>A career built across technology, people, and products.</h1>
+
+      <p class="hero-intro">
+        My professional path spans technology, operations, and team leadership.
+        Over the years, I've moved from hands-on technical roles into Android
+        engineering and leading teams that build and evolve mobile products.
+      </p>
+
+      <div class="career-summary">
+        <span>Professional experience since 2008</span>
+        <span>5+ years leading Android teams</span>
+        <span>People and delivery management</span>
+      </div>
+    </section>
+
+    <section class="experience-section section">
+      <div class="container">
+        <div class="section-label">
+          <span>01</span>
+          <span>PROFESSIONAL EXPERIENCE</span>
+        </div>
+
+        <div class="section-content">
+          <h2>Recent experience.</h2>
+
+          <div class="timeline featured-timeline">
+            {featuredExperience.map((item) => (
+              <article class="timeline-item featured-item">
+                <div class="timeline-date">
+                  <span>{item.dates}</span>
+                </div>
+
+                <div class="timeline-body">
+                  <p class="company-context">{item.context}</p>
+                  <h3>{item.role}</h3>
+                  <p class="company-name">{item.company}</p>
+                  <p class="item-location">{item.location}</p>
+                  <p class="item-summary">{item.summary}</p>
+
+                  <ul>
+                    {item.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+
+                  {item.caseStudy && (
+                    <a class="text-link case-link" href={item.caseStudy}>
+                      Read the PalPhone case study <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <h2 class="earlier-heading">Earlier experience.</h2>
+
+          <div class="timeline earlier-timeline">
+            {earlierExperience.map((item) => (
+              <article class="timeline-item earlier-item">
+                <div class="timeline-date">
+                  <span>{item.dates}</span>
+                </div>
+
+                <div class="timeline-body">
+                  <h3>{item.role}</h3>
+                  <p class="company-name">{item.company}</p>
+                  <p class="item-summary">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education-section section section-alt">
+      <div class="container">
+        <div class="section-label">
+          <span>02</span>
+          <span>EDUCATION</span>
+        </div>
+
+        <div class="section-content education-content">
+          <h2>Academic background.</h2>
+          <article class="education-item">
+            <h3>Bachelor's Degree in Computer Engineering</h3>
+            <p>Islamic Azad University</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-closing">
+      <div class="container">
+        <p class="eyebrow">WHAT'S NEXT?</p>
+        <h2>Let's build something meaningful.</h2>
+        <p>
+          I'm interested in opportunities where engineering leadership,
+          technical depth, and product thinking come together.
+        </p>
+
+        <div class="closing-links">
+          <a class="button-primary" href="mailto:contact@mehrdadhadifar.ir">
+            Get in touch <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="/#work">
+            Explore selected work <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .experience-hero {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 80px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    transition: color var(--transition-base);
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .eyebrow {
+    margin: 0 0 28px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .experience-hero h1 {
+    max-width: 900px;
+    margin: 0;
+    font-size: clamp(44px, 6.5vw, 76px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+  }
+
+  .hero-intro {
+    max-width: 700px;
+    margin: 32px 0 0;
+    color: var(--color-text-muted);
+    font-size: 19px;
+    line-height: 1.8;
+  }
+
+  .career-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .career-summary span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+
+  .career-summary span::before {
+    margin-right: 10px;
+    color: var(--color-accent);
+    content: "—";
+  }
+
+  .experience-section,
+  .education-section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+
+  .section-alt {
+    background: var(--color-surface);
+  }
+
+  .experience-section .container,
+  .education-section .container {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  .section-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .section-label span:first-child {
+    color: var(--color-accent);
+  }
+
+  .section-content {
+    max-width: 850px;
+  }
+
+  .section-content h2 {
+    margin: 0 0 48px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 1px;
+    background: var(--color-border);
+    content: "";
+  }
+
+  .timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 36px;
+    padding: 0 0 56px 28px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-item::before {
+    position: absolute;
+    top: 7px;
+    left: -4px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+    content: "";
+  }
+
+  .timeline-date {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .timeline-body h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .company-context {
+    margin: 0 0 12px;
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .company-name {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .item-location {
+    margin: 6px 0 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+  }
+
+  .item-summary {
+    margin: 20px 0 18px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .timeline-body ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline-body li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--color-text-muted);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .timeline-body li::before {
+    position: absolute;
+    left: 0;
+    color: var(--color-accent);
+    content: "—";
+  }
+
+  .case-link {
+    display: inline-flex;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .earlier-heading {
+    margin-top: 88px !important;
+    padding-top: 48px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .earlier-item {
+    padding-bottom: 42px;
+  }
+
+  .earlier-item .timeline-body h3 {
+    font-size: 19px;
+  }
+
+  .earlier-item .item-summary {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 15px;
+  }
+
+  .education-content h2 {
+    margin-bottom: 32px;
+  }
+
+  .education-item {
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .education-item h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 500;
+  }
+
+  .education-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 15px;
+  }
+
+  .experience-closing {
+    padding: 112px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .experience-closing h2 {
+    max-width: 650px;
+    margin: 0;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .experience-closing .container > p:not(.eyebrow) {
+    max-width: 560px;
+    margin: 24px 0 0;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .closing-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  @media (max-width: 760px) {
+    .experience-hero {
+      padding-top: 32px;
+      padding-bottom: 72px;
+    }
+
+    .back-link {
+      margin-bottom: 56px;
+    }
+
+    .experience-hero h1 {
+      font-size: clamp(42px, 9vw, 58px);
+    }
+
+    .hero-intro {
+      font-size: 17px;
+    }
+
+    .career-summary {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    .experience-section .container,
+    .education-section .container {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .section-content h2 {
+      margin-bottom: 36px;
+    }
+
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-left: 24px;
+      padding-bottom: 44px;
+    }
+
+    .timeline-date {
+      font-size: 11px;
+    }
+
+    .timeline-body h3 {
+      font-size: 20px;
+    }
+
+    .earlier-heading {
+      margin-top: 64px !important;
+      padding-top: 36px;
+    }
+
+    .experience-closing {
+      padding: 80px 0;
+    }
+  }
+</style>
