@@ -2,6 +2,27 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+
+const contactLinks = [
+  {
+    label: "Email",
+    text: "contact@mehrdadhadifar.ir",
+    href: "mailto:contact@mehrdadhadifar.ir",
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    text: "linkedin.com/in/mehrdad-hadifar",
+    href: "https://www.linkedin.com/in/mehrdad-hadifar/",
+    external: true,
+  },
+  {
+    label: "GitHub",
+    text: "github.com/mehrdadhadifar",
+    href: "https://github.com/mehrdadhadifar",
+    external: true,
+  },
+];
 ---
 
 <BaseLayout
@@ -160,6 +181,44 @@ import SiteFooter from "../components/SiteFooter.astro";
           <a class="text-link case-link" href="/work/palphone/">
             Read the case study <span aria-hidden="true">→</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-label">
+          <span>04</span>
+          <span>CONTACT</span>
+        </div>
+
+        <div class="contact-content">
+          <h2>Let's talk.</h2>
+
+          <p class="contact-description">
+            I'm open to Engineering Manager and senior technical leadership
+            roles, remote or with relocation. If you're building a team or a
+            product where people and engineering both matter, I'd be glad to
+            hear from you.
+          </p>
+
+          <a class="button-primary" href="mailto:contact@mehrdadhadifar.ir">
+            Send me an email <span aria-hidden="true">↗</span>
+          </a>
+
+          <ul class="contact-list">
+            {contactLinks.map((link) => (
+              <li>
+                <span class="contact-label">{link.label}</span>
+                <a
+                  href={link.href}
+                  {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
+                >
+                  {link.text} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -420,6 +479,75 @@ import SiteFooter from "../components/SiteFooter.astro";
     font-weight: 500;
   }
 
+  /* Contact */
+
+  .contact {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .contact-content {
+    max-width: 760px;
+  }
+
+  .contact-content h2 {
+    margin: 0 0 28px;
+    font-size: clamp(34px, 4.5vw, 52px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+
+  .contact-description {
+    max-width: 620px;
+    margin: 0 0 36px;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .contact-list {
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-list li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .contact-label {
+    color: var(--color-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contact-list a {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    transition: color var(--transition-base);
+  }
+
+  .contact-list a:hover {
+    color: var(--color-accent);
+  }
+
+  .contact-list a span {
+    color: var(--color-text-muted);
+    font-size: 13px;
+  }
+
   /* Small screens (keep in sync with global.css) */
 
   @media (max-width: 760px) {
@@ -472,6 +600,11 @@ import SiteFooter from "../components/SiteFooter.astro";
 
     .scope-list {
       grid-template-columns: 1fr;
+    }
+
+    .contact-list li {
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
   }
 </style>
