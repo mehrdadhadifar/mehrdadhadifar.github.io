@@ -6,4 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://mehrdadhadifar.ir',
   integrations: [sitemap()],
+  markdown: {
+    shikiConfig: { theme: 'github-light' },
+  },
 });

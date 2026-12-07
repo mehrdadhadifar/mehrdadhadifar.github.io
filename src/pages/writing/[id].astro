@@ -1,0 +1,236 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { formatDate, getArticles, isoDate, readingTime } from "../../utils/articles";
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, description, publishedAt, topics } = article.data;
+const { Content } = await render(article);
+---
+
+<BaseLayout
+  title={`${title} — Mehrdad Hadifar`}
+  description={description}
+  ogType="article"
+  publishedAt={publishedAt}
+>
+  <SiteHeader />
+
+  <main class="container">
+    <article class="article">
+      <header>
+        <a class="back-link" href="/writing/">
+          <span aria-hidden="true">←</span> All writing
+        </a>
+
+        <p class="topics">{topics.join(" · ")}</p>
+        <h1>{title}</h1>
+        <p class="meta">
+          <span>Mehrdad Hadifar</span>
+          <time datetime={isoDate(publishedAt)}>{formatDate(publishedAt)}</time>
+          <span>{readingTime(article.body)} min read</span>
+        </p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <footer>
+        <p>
+          I'm Mehrdad, an Android Team Lead. You can read more about
+          <a href="/work/palphone/">my work on PalPhone</a> or
+          <a href="/#contact">get in touch</a>.
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .article {
+    max-width: 720px;
+    margin-inline: auto;
+    padding-top: 48px;
+    padding-bottom: 112px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    gap: 10px;
+    margin-bottom: 64px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    transition: color var(--transition-base);
+  }
+
+  .back-link:hover {
+    color: var(--color-accent);
+  }
+
+  .topics {
+    margin: 0 0 20px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 28px 0 0;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 14px;
+  }
+
+  .article > footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article > footer p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .article > footer a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Article text, generated from Markdown */
+
+  .prose {
+    margin-top: 40px;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 24px;
+  }
+
+  .prose :global(h2) {
+    margin: 64px 0 20px;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    scroll-margin-top: 24px;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 22px;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 12px;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--color-accent);
+  }
+
+  .prose :global(strong) {
+    font-weight: 600;
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(blockquote) {
+    margin: 32px 0;
+    padding-left: 24px;
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(code) {
+    padding: 2px 6px;
+    background: var(--color-surface);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.84em;
+  }
+
+  .prose :global(pre) {
+    margin: 28px 0;
+    padding: 20px 24px;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface) !important;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  .prose :global(> p:last-child em) {
+    color: var(--color-text-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 760px) {
+    .article {
+      padding-top: 32px;
+      padding-bottom: 76px;
+    }
+
+    .back-link {
+      margin-bottom: 44px;
+    }
+
+    .prose {
+      font-size: 17px;
+    }
+
+    .prose :global(h2) {
+      margin-top: 48px;
+      font-size: 26px;
+    }
+
+    .prose :global(pre) {
+      padding: 16px 18px;
+      font-size: 13px;
+    }
+  }
+</style>
