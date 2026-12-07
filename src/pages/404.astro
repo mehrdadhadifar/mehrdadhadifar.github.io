@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<BaseLayout
+  title="Page not found — Mehrdad Hadifar"
+  description="The page you're looking for doesn't exist or has moved."
+  noindex
+>
+  <SiteHeader />
+
+  <main class="not-found container">
+    <p class="eyebrow">ERROR 404</p>
+    <h1>This page doesn't exist.</h1>
+    <p class="description">
+      The link may be old or mistyped. You can head back to the homepage or
+      read about my work on PalPhone.
+    </p>
+
+    <div class="actions">
+      <a class="button-primary" href="/">
+        Back to homepage <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href="/work/palphone/">
+        Read the case study <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: calc(100svh - 170px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .eyebrow {
+    margin: 0 0 28px;
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+  }
+
+  .description {
+    max-width: 540px;
+    margin: 28px 0 0;
+    color: var(--color-text-muted);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 28px;
+    margin-top: 36px;
+  }
+</style>

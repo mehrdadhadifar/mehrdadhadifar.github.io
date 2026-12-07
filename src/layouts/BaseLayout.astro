@@ -1,18 +1,22 @@
-
 ---
 import "../styles/global.css";
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "Mehrdad Hadifar — Engineering Leader",
   description = "Engineering leader focused on building strong teams and scalable mobile products.",
+  noindex = false,
 } = Astro.props;
 
 const canonicalURL = Astro.url;
+const ogImage = new URL("/og-image.png", Astro.site);
+const ogImageAlt =
+  "Mehrdad Hadifar, Engineering Leader, Android. Building strong engineering teams and mobile products that scale.";
 ---
 
 <!doctype html>
@@ -25,8 +29,14 @@ const canonicalURL = Astro.url;
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <link rel="canonical" href={canonicalURL} />
+    {noindex
+      ? <meta name="robots" content="noindex" />
+      : <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta name="theme-color" content="#f7f6f2" />
 
@@ -34,10 +44,16 @@ const canonicalURL = Astro.url;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
