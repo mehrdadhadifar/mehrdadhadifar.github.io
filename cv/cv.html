@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Source of public/Mehrdad-Hadifar-CV.pdf. After editing, run: npm run cv (needs Google Chrome on macOS) -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mehrdad Hadifar — CV</title>
+    <style>
+      @font-face {
+        font-family: "DM Sans Variable";
+        font-weight: 100 1000;
+        src: url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+      }
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      body {
+        width: 210mm;
+        margin: 0;
+        padding: 13mm 17mm 11mm;
+        color: #202522;
+        font: 9.5pt/1.42 "DM Sans Variable", Arial, sans-serif;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      a { color: inherit; text-decoration: none; }
+      h1 { margin: 0; font-size: 25pt; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+      .title { margin: 4px 0 0; color: #405b4c; font-size: 12.5pt; font-weight: 600; }
+      .seeking { margin: 1px 0 0; }
+      .contact { margin: 7px 0 0; padding-bottom: 10px; border-bottom: 1.5pt solid #405b4c; color: #4d544f; font-size: 9pt; }
+      .summary { margin: 10px 0 0; }
+      h2 { margin: 13px 0 6px; padding-bottom: 2px; border-bottom: 0.5pt solid #cfd1c9; color: #405b4c; font-size: 10.5pt; font-weight: 700; letter-spacing: 0.02em; }
+      .role { display: flex; justify-content: space-between; gap: 20px; margin: 0; }
+      .role + .role { margin-top: 2px; }
+      .role span:last-child { flex: none; color: #4d544f; }
+      .job + .job { margin-top: 8px; }
+      ul { margin: 3px 0 0; padding-left: 14px; }
+      li { margin-bottom: 2px; }
+      li::marker { color: #405b4c; }
+      p { margin: 0 0 2px; }
+      strong { font-weight: 650; }
+    </style>
+  </head>
+  <body>
+    <h1>Mehrdad Hadifar</h1>
+    <p class="title">Android Team Lead</p>
+    <p class="seeking">Looking for Engineering Manager roles, remote or with relocation</p>
+    <p class="contact">
+      Tehran, Iran &nbsp;|&nbsp;
+      <a href="mailto:contact@mehrdadhadifar.ir">contact@mehrdadhadifar.ir</a> &nbsp;|&nbsp;
+      <a href="https://mehrdadhadifar.ir/">mehrdadhadifar.ir</a> &nbsp;|&nbsp;
+      <a href="https://www.linkedin.com/in/mehrdad-hadifar/">linkedin.com/in/mehrdad-hadifar</a>
+    </p>
+
+    <p class="summary">
+      Engineering leader with 5+ years leading the Android team behind PalPhone, a social app with 10M+ Google Play
+      downloads. I hire and develop engineers, set technical direction, and stay hands-on in the code. Before moving
+      into Android, I spent almost three years managing HR and administration for an organization of 80+ people.
+    </p>
+
+    <h2>Experience</h2>
+
+    <div class="job">
+      <p class="role"><span><strong>Android Team Lead, Proshot</strong> (PalPhone)</span> <span>Sep 2021 – Present</span></p>
+      <ul>
+        <li>Lead Android engineering for an anonymous voice and text social app with <strong>10M+ downloads</strong> and a 4.3 rating on Google Play, with a team of <strong>up to 7 engineers</strong>.</li>
+        <li><strong>Hired four junior developers who grew into mid-level and senior engineers</strong> in about two years, and taught programming to two beginners who now work as professional engineers.</li>
+        <li>Kept the app <strong>above 99% crash-free users for 3+ years</strong>.</li>
+        <li>Helped build the app from the ground up with Clean Architecture, MVI and a multi-module codebase, including offline-first data and end-to-end encrypted messaging and voice.</li>
+        <li>Introduced post sharing in chat without requiring users on older versions to update, by extending an existing message type instead of adding a new one.</li>
+        <li>Found why Google Play Console rated the app only 4% obfuscated, then corrected the R8 rules and moved all library modules to a single R8 pass.</li>
+        <li>Brought developers into design discussions before coding starts, to catch problems early.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <p class="role"><span><strong>Android Developer, Pars Tasmim</strong> (part-time)</span> <span>Mar 2021 – Jul 2022</span></p>
+      <ul>
+        <li>Built features for an enterprise app that field agents used to register telecom customers, including identity checks, signatures, and offline storage and sync for areas with poor connectivity.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <p class="role"><span><strong>Administrative &amp; HR Manager, Iran Computer and Video Games Foundation</strong></span> <span>Nov 2014 – Sep 2017</span></p>
+      <ul>
+        <li>Led HR and administration for 60+ full-time and 20+ part-time employees, including recruitment, onboarding, payroll and employee welfare.</li>
+      </ul>
+    </div>
+
+    <h2>Earlier experience</h2>
+    <p class="role"><span>Freelance Web Developer</span> <span>Dec 2019 – Sep 2020</span></p>
+    <p class="role"><span>Building Management Systems Engineer, independent contractor</span> <span>Dec 2017 – Apr 2019</span></p>
+    <p class="role"><span>Co-Founder, Bazi Resaneh (PC game studio)</span> <span>Apr 2012 – Apr 2013</span></p>
+    <p class="role"><span>IT Support &amp; Network Technician, Matin Industrial</span> <span>Nov 2008 – Jan 2012</span></p>
+
+    <h2>Skills</h2>
+    <p><strong>Leadership:</strong> hiring, mentoring, one-on-ones, performance reviews, conflict resolution, capacity planning, stakeholder management</p>
+    <p><strong>Android:</strong> Kotlin, Coroutines and Flow, MVI, Clean Architecture, modularization, Room, Paging 3, Dagger, WorkManager, ExoPlayer</p>
+    <p><strong>Systems and quality:</strong> WebSocket, mediasoup (WebRTC), SQLCipher, R8, Gradle, Crashlytics, testing</p>
+
+    <h2>Case study and articles</h2>
+    <p>
+      <a href="https://mehrdadhadifar.ir/work/palphone/">mehrdadhadifar.ir/work/palphone</a> &nbsp;|&nbsp;
+      <a href="https://mehrdadhadifar.ir/writing/">mehrdadhadifar.ir/writing</a>
+    </p>
+
+    <h2>Education and languages</h2>
+    <p><strong>Bachelor's degree in Computer Engineering</strong>, Islamic Azad University</p>
+    <p><strong>Languages:</strong> Persian (native), English (professional)</p>
+  </body>
+</html>

@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cv": "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --allow-file-access-from-files --no-pdf-header-footer --print-to-pdf=public/Mehrdad-Hadifar-CV.pdf cv/cv.html"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
