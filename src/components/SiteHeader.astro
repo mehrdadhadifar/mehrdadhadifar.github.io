@@ -2,11 +2,18 @@
 // Shared site header. Links use "/#..." so they work from every page.
 const links = [
   { href: "/#about", label: "About" },
-  { href: "/#work", label: "Work" },
-  { href: "/experience/", label: "Experience" },
-  { href: "/writing/", label: "Writing" },
+  { href: "/work/palphone/", label: "Work", section: "/work/" },
+  { href: "/experience/", label: "Experience", section: "/experience/" },
+  { href: "/writing/", label: "Writing", section: "/writing/" },
   { href: "/#contact", label: "Contact" },
 ];
+
+// Highlights the link for the part of the site being viewed.
+const path = Astro.url.pathname;
+const current = (link: (typeof links)[number]) => {
+  if (path === link.href) return "page";
+  return link.section && path.startsWith(link.section) ? "true" : undefined;
+};
 ---
 
 <header class="site-header">
@@ -16,14 +23,20 @@ const links = [
     </a>
 
     <nav class="main-nav" aria-label="Main navigation">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {links.map((link) => (
+        <a href={link.href} aria-current={current(link)}>{link.label}</a>
+      ))}
     </nav>
   </div>
 </header>
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
   }
 
   .header-inner {
@@ -63,11 +76,19 @@ const links = [
     color: var(--color-accent);
   }
 
+  .main-nav a[aria-current] {
+    padding-block: 4px;
+    box-shadow: 0 2px 0 var(--color-accent);
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
   @media (max-width: 760px) {
     .header-inner {
       min-height: 76px;
-      padding-top: 18px;
-      padding-bottom: 18px;
+      row-gap: 8px;
+      padding-top: 12px;
+      padding-bottom: 12px;
     }
 
     .wordmark {
@@ -80,6 +101,13 @@ const links = [
 
     .main-nav a {
       font-size: 12px;
+    }
+  }
+
+  /* Leave room for the page on short screens, such as a phone held sideways. */
+  @media (max-height: 480px) {
+    .site-header {
+      position: static;
     }
   }
 </style>

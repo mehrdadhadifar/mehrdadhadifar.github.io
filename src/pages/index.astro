@@ -137,22 +137,14 @@ const contactLinks = [
           <span>SELECTED WORK</span>
         </div>
 
-        <div class="work-content">
-          <p class="work-eyebrow">FEATURED PROJECT · PROSHOT</p>
+        <div class="work-panel">
+          <p class="work-eyebrow">FEATURED PROJECT</p>
 
-          <h2>Building PalPhone from the ground up.</h2>
-
-          <p class="work-description">
-            PalPhone is an anonymous voice and text social platform where
-            people share their thoughts and feelings, connect with others,
-            and build communities.
-          </p>
+          <h2>PalPhone</h2>
 
           <p class="work-description">
-            As Android Team Lead, I lead PalPhone's Android engineering
-            direction and contribute hands-on to the architecture,
-            development, and evolution of the product, working closely with
-            product and engineering teams.
+            An anonymous voice and text social platform that I've helped build
+            from the ground up.
           </p>
 
           <div class="work-metrics">
@@ -172,16 +164,7 @@ const contactLinks = [
             </div>
           </div>
 
-          <h3>Engineering scope</h3>
-
-          <ul class="scope-list">
-            <li>Android architecture and modularization</li>
-            <li>Offline-first data management with Room and Paging&nbsp;3</li>
-            <li>End-to-end encrypted real-time messaging and voice</li>
-            <li>Engineering quality, reliability, and performance</li>
-          </ul>
-
-          <a class="text-link case-link" href="/work/palphone/">
+          <a class="button-light" href="/work/palphone/">
             Read the case study <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -414,39 +397,40 @@ const contactLinks = [
 
   /* Selected work */
 
-  .work-content {
-    max-width: 760px;
+  .work-panel {
+    padding: 64px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .work-eyebrow {
-    margin: 0 0 24px;
-    color: var(--color-accent);
-    font-size: 11px;
+    margin: 0 0 20px;
+    color: var(--color-on-accent-muted);
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.13em;
   }
 
-  .work-content h2 {
-    max-width: 700px;
-    margin: 0 0 28px;
-    font-size: clamp(34px, 4.5vw, 52px);
+  .work-panel h2 {
+    margin: 0 0 20px;
+    font-size: clamp(40px, 6vw, 68px);
     font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.045em;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
   }
 
   .work-description {
-    max-width: 680px;
-    margin: 0 0 20px;
-    color: var(--color-text-muted);
-    font-size: 17px;
-    line-height: 1.8;
+    max-width: 560px;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.65;
   }
 
   .work-metrics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+    max-width: 760px;
     margin: 48px 0;
   }
 
@@ -455,7 +439,7 @@ const contactLinks = [
     flex-direction: column;
     gap: 8px;
     padding-top: 20px;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid rgb(247 246 242 / 30%);
   }
 
   .metric strong {
@@ -463,48 +447,19 @@ const contactLinks = [
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.04em;
+    white-space: nowrap;
   }
 
   .metric > span {
-    color: var(--color-text-muted);
+    color: var(--color-on-accent-muted);
     font-size: 13px;
+    line-height: 1.45;
   }
 
   .metric-star {
     margin-left: 4px;
-    color: var(--color-accent);
     font-size: 0.6em;
     vertical-align: 0.35em;
-  }
-
-  .work-content h3 {
-    margin: 0 0 20px;
-    font-size: 19px;
-    font-weight: 500;
-  }
-
-  .scope-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 32px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .scope-list li {
-    position: relative;
-    padding-left: 18px;
-    color: var(--color-text-muted);
-    font-size: 14px;
-    line-height: 1.7;
-  }
-
-  .scope-list li::before {
-    position: absolute;
-    left: 0;
-    color: var(--color-accent);
-    content: "—";
   }
 
   .case-link {
@@ -691,16 +646,50 @@ const contactLinks = [
       gap: 36px;
     }
 
+    .selected-work {
+      padding-top: 48px;
+    }
+
+    .selected-work .section-label {
+      margin-bottom: 24px;
+    }
+
+    .work-panel {
+      padding: 32px 24px;
+    }
+
+    .work-eyebrow {
+      margin-bottom: 14px;
+    }
+
+    .work-panel h2 {
+      margin-bottom: 14px;
+    }
+
+    .work-description {
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
     .work-metrics {
-      gap: 16px;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .metric {
+      padding-top: 14px;
     }
 
     .metric strong {
-      font-size: 26px;
+      font-size: 24px;
     }
 
-    .scope-list {
-      grid-template-columns: 1fr;
+    .metric > span {
+      font-size: 12px;
+    }
+
+    .button-light {
+      display: flex;
     }
 
     .article-grid {

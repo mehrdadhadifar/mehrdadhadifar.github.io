@@ -18,6 +18,13 @@ const responsibilities = [
   "Working closely with product and business stakeholders as requirements evolve.",
 ];
 
+const engineeringScope = [
+  "Android architecture and modularization",
+  "Offline-first data management with Room and Paging\u00a03",
+  "End-to-end encrypted real-time messaging and voice",
+  "Engineering quality, reliability, and performance",
+];
+
 const practices = [
   {
     title: "Listening first",
@@ -54,46 +61,39 @@ const practices = [
 
   <main>
     <!-- Introduction -->
-    <section class="case-hero container">
-      <a class="back-link" href="/#work">
-        <span aria-hidden="true">←</span> Back to selected work
-      </a>
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="/">
+          <span aria-hidden="true">←</span> Back to homepage
+        </a>
 
-      <p class="eyebrow">
-        CASE STUDY <span>·</span> ANDROID TEAM LEAD&nbsp;<span>·</span>&nbsp;PROSHOT
-      </p>
+        <p class="eyebrow">CASE STUDY</p>
 
-      <h1>Building and evolving PalPhone.</h1>
+        <h1>PalPhone</h1>
 
-      <p class="case-intro">
-        PalPhone is an anonymous voice and text social platform where people
-        share their thoughts, connect with others, and build communities.
-      </p>
+        <p class="case-intro">
+          How I lead Android engineering for an anonymous voice and text social
+          platform where people share their thoughts, connect with others, and
+          build communities.
+        </p>
 
-      <p class="case-intro case-intro-secondary">
-        As Android Team Lead at Proshot, I lead the Android engineering
-        direction and contribute hands-on to the architecture, development,
-        and evolution of the product. My role combines technical leadership,
-        people development, and delivery in a product environment where
-        requirements often change.
-      </p>
-
-      <div class="metrics">
-        {
-          metrics.map((metric) => (
-            <div class="metric">
-              <strong>
-                {metric.value}
-                {metric.star && (
-                  <span class="metric-star" aria-hidden="true">
-                    ★
-                  </span>
-                )}
-              </strong>
-              <span class="metric-label">{metric.label}</span>
-            </div>
-          ))
-        }
+        <div class="metrics">
+          {
+            metrics.map((metric) => (
+              <div class="metric">
+                <strong>
+                  {metric.value}
+                  {metric.star && (
+                    <span class="metric-star" aria-hidden="true">
+                      ★
+                    </span>
+                  )}
+                </strong>
+                <span class="metric-label">{metric.label}</span>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </section>
 
@@ -108,7 +108,13 @@ const practices = [
         <div class="section-content">
           <h2>Hands-on engineering, people, and delivery.</h2>
 
-          <p>I combine hands-on engineering with people and delivery leadership:</p>
+          <p>
+            As Android Team Lead at Proshot, I lead the Android engineering
+            direction and contribute hands-on to the architecture,
+            development, and evolution of the product. Requirements often
+            change, so my role combines technical leadership, people
+            development, and delivery:
+          </p>
 
           <ul class="role-list">
             {responsibilities.map((item) => <li>{item}</li>)}
@@ -118,6 +124,12 @@ const practices = [
             My goal is a team that delivers reliably and adapts when the
             product changes.
           </p>
+
+          <h3 class="scope-heading">Engineering scope</h3>
+
+          <ul class="role-list">
+            {engineeringScope.map((item) => <li>{item}</li>)}
+          </ul>
         </div>
       </div>
     </section>
@@ -358,7 +370,9 @@ const practices = [
 
   .case-hero {
     padding-top: 48px;
-    padding-bottom: 96px;
+    padding-bottom: 88px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .back-link {
@@ -366,48 +380,41 @@ const practices = [
     align-items: center;
     gap: 10px;
     margin-bottom: 80px;
-    color: var(--color-text-muted);
-    font-size: 13px;
+    color: var(--color-on-accent-muted);
+    font-size: 14px;
     transition: color var(--transition-base);
   }
 
   .back-link:hover {
-    color: var(--color-accent);
+    color: #fff;
   }
 
   .eyebrow {
-    margin: 0 0 28px;
+    margin: 0 0 20px;
     color: var(--color-accent);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.14em;
   }
 
-  .eyebrow span {
-    padding-inline: 5px;
-    color: var(--color-text-muted);
+  .case-hero .eyebrow {
+    color: var(--color-on-accent-muted);
+    font-size: 14px;
   }
 
   .case-hero h1 {
-    max-width: 850px;
     margin: 0;
-    font-size: clamp(44px, 6.5vw, 76px);
+    font-size: clamp(64px, 11vw, 136px);
     font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.055em;
+    line-height: 1;
+    letter-spacing: -0.06em;
   }
 
   .case-intro {
     max-width: 680px;
     margin: 32px 0 0;
-    color: var(--color-text-muted);
-    font-size: 19px;
-    line-height: 1.8;
-  }
-
-  .case-intro-secondary {
-    margin-top: 20px;
-    font-size: 17px;
+    font-size: 20px;
+    line-height: 1.7;
   }
 
   .metrics {
@@ -422,7 +429,7 @@ const practices = [
     flex-direction: column;
     gap: 10px;
     padding-top: 24px;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid rgb(247 246 242 / 30%);
   }
 
   .metric strong {
@@ -435,13 +442,12 @@ const practices = [
 
   .metric-star {
     margin-left: 4px;
-    color: var(--color-accent);
     font-size: 0.6em;
     vertical-align: 0.35em;
   }
 
   .metric-label {
-    color: var(--color-text-muted);
+    color: var(--color-on-accent-muted);
     font-size: 13px;
     line-height: 1.5;
   }
@@ -519,6 +525,11 @@ const practices = [
   }
 
   /* My role */
+
+  .section-content .scope-heading {
+    margin-top: 48px;
+    margin-bottom: 20px;
+  }
 
   .role-list {
     display: grid;
@@ -674,24 +685,17 @@ const practices = [
 
   @media (max-width: 760px) {
     .case-hero {
-      padding-top: 32px;
-      padding-bottom: 72px;
+      padding-top: 28px;
+      padding-bottom: 64px;
     }
 
     .back-link {
-      margin-bottom: 56px;
-    }
-
-    .case-hero h1 {
-      font-size: clamp(42px, 9vw, 58px);
+      margin-bottom: 48px;
     }
 
     .case-intro {
-      font-size: 17px;
-    }
-
-    .case-intro-secondary {
-      font-size: 16px;
+      margin-top: 24px;
+      font-size: 18px;
     }
 
     .metrics {
